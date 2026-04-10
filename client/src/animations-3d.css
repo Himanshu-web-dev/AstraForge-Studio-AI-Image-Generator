@@ -1,0 +1,90 @@
+/* 3D Animation Effects for Enhanced UI */
+
+@keyframes rotate-y {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+@keyframes flip-in {
+  from {
+    opacity: 0;
+    transform: rotateY(90deg) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes lift-3d {
+  0%, 100% {
+    transform: translateZ(0px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(20px) translateY(-10px);
+  }
+}
+
+@keyframes spotlight {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(34, 211, 238, 0), inset 0 0 0 0 rgba(34, 211, 238, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 30px 15px rgba(34, 211, 238, 0.3), inset 0 0 20px 0 rgba(34, 211, 238, 0.1);
+  }
+}
+
+@keyframes neon-box {
+  0%, 100% {
+    box-shadow:
+      0 0 5px rgba(34, 211, 238, 0.5),
+      0 0 10px rgba(34, 211, 238, 0.3),
+      inset 0 0 10px rgba(34, 211, 238, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 0 15px rgba(34, 211, 238, 0.8),
+      0 0 30px rgba(34, 211, 238, 0.5),
+      inset 0 0 15px rgba(34, 211, 238, 0.2);
+  }
+}
+
+.rotate-y {
+  animation: rotate-y 4s linear infinite;
+}
+
+.flip-in {
+  animation: flip-in 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+}
+
+.lift-3d {
+  animation: lift-3d 2s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.spotlight {
+  animation: spotlight 3s ease-in-out infinite;
+}
+
+.neon-box {
+  animation: neon-box 2.5s ease-in-out infinite;
+}
+
+.transform-gpu {
+  will-change: transform;
+  transform: translateZ(0);
+}
+
+.hero-3d {
+  perspective: 1000px;
+  transform-style: preserve-3d;
+}
+
+.hero-3d:hover {
+  transform: rotateX(5deg) rotateY(5deg) scale(1.01);
+  transition: transform 0.5s ease-out;
+}
